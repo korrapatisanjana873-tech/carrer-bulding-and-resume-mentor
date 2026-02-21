@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Career & Resume Mentor</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(120deg,#ff6a00,#ee0979,#00c6ff,#0072ff);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+}
+
+@keyframes gradientBG {
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+header {
+    text-align: center;
+    color: white;
+    padding: 20px;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.container {
+    background: white;
+    width: 90%;
+    max-width: 950px;
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0px 0px 25px rgba(0,0,0,0.3);
+}
+
+h2 {
+    background: linear-gradient(to right,#36d1dc,#5b86e5);
+    color: white;
+    padding: 8px;
+    border-radius: 6px;
+}
+
+label {
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #aaa;
+    margin-top: 5px;
+}
+
+textarea { resize: none; }
+
+button {
+    margin-top: 15px;
+    background: linear-gradient(to right,#ff512f,#dd2476);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover { opacity: 0.85; }
+
+.hidden { display: none; }
+
+.modal {
+    display: none;
+    position: fixed;
+    left: 0; top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+}
+
+.modal-content {
+    background: white;
+    width: 85%;
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.close {
+    float: right;
+    font-size: 22px;
+    cursor: pointer;
+    color: red;
+}
+</style>
+</head>
+
+<body>
+
+<header>🎓 Smart Career & Resume Builder</header>
+
+<div class="container">
+
+<h2>Choose Career & Resume Type</h2>
+
+<label>Career Field</label>
+<select id="careerType">
+<option>IT / Software</option>
+<option>Government</option>
+<option>Teaching</option>
+<option>Business</option>
+<option>Medical</option>
+<option>Engineering</option>
+<option>Arts & Design</option>
+</select>
+
+<label>Resume Type</label>
+<select id="resumeType" onchange="toggleExperience()">
+<option value="fresher">Fresher Resume</option>
+<option value="experienced">Experienced Resume</option>
+<option value="professional">Professional Resume</option>
+<option value="creative">Creative Resume</option>
+</select>
+
+<h2>Personal Details</h2>
+<label>Name</label>
+<input type="text" id="name">
+
+<label>Email</label>
+<input type="email" id="email">
+
+<label>Degree</label>
+<input type="text" id="degree">
+
+<label>Address</label>
+<textarea id="address"></textarea>
+
+<h2>Career Profile</h2>
+<label>Career Objective</label>
+<textarea id="objective"></textarea>
+
+<label>Educational Qualifications</label>
+<textarea id="education"></textarea>
+
+<label>Technical Skills</label>
+<textarea id="skills"></textarea>
+
+<label>Languages Known</label>
+<input type="text" id="languages">
+
+<div id="experienceSection" class="hidden">
+<h2>Experience Details (Only for Experienced)</h2>
+<label>Work Experience</label>
+<textarea id="experience"></textarea>
+
+<label>Company Name</label>
+<input type="text" id="company">
+</div>
+
+<h2>Other Details</h2>
+<label>Exposures</label>
+<textarea id="exposure"></textarea>
+
+<label>Achievements</label>
+<textarea id="achievements"></textarea>
+
+<label>Strengths</label>
+<textarea id="strengths"></textarea>
+
+<label>Weaknesses</label>
+<textarea id="weaknesses"></textarea>
+
+<button onclick="generateProfile()">Generate Resume Profile</button>
+
+</div>
+
+<div id="resumeModal" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal()">&times;</span>
+<h2>Generated Resume</h2>
+<div id="output"></div>
+</div>
+</div>
+
+<script>
+function toggleExperience() {
+    let type = document.getElementById("resumeType").value;
+    let expSection = document.getElementById("experienceSection");
+    expSection.style.display = (type === "experienced" || type==="professional") ? "block" : "none";
+
+    let objective = document.getElementById("objective");
+    if(type === "fresher")
+        objective.value =  "";
+    else if(type === "experienced")
+        objective.value = "To utilize my experience and expertise to contribute effectively to the organization.";
+    else if(type === "creative")
+        objective.value = "To use my creativity and technical skills to build innovative solutions.";
+    else
+        objective.value = "To secure a challenging professional role that enhances my career growth.";
+}
+
+function generateProfile() {
+    let career = careerType.value;
+    let resume = resumeType.value;
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let degree = document.getElementById("degree").value;
+    let address = document.getElementById("address").value;
+    let objective = document.getElementById("objective").value;
+    let education = document.getElementById("education").value;
+    let skills = document.getElementById("skills").value;
+    let languages = document.getElementById("languages").value;
+    let exposure = document.getElementById("exposure").value;
+    let achievements = document.getElementById("achievements").value;
+    let strengths = document.getElementById("strengths").value;
+    let weaknesses = document.getElementById("weaknesses").value;
+    let experience = document.getElementById("experience")?.value || "";
+    let company = document.getElementById("company")?.value || "";
+
+    let result = `
+    <b>Career Field:</b> ${career}<br>
+    <b>Resume Type:</b> ${resume}<hr>
+
+    <b>Name:</b> ${name}<br>
+    <b>Email:</b> ${email}<br>
+    <b>Degree:</b> ${degree}<br>
+    <b>Address:</b> ${address}<hr>
+
+    <b>Career Objective:</b><br>${objective}<hr>
+    <b>Education:</b><br>${education}<hr>
+    <b>Skills:</b><br>${skills}<hr>
+    <b>Languages:</b> ${languages}<hr>
+    ${experience ? `<b>Experience:</b><br>${experience}<br><b>Company:</b> ${company}<hr>` : ""}
+    <b>Exposures:</b><br>${exposure}<hr>
+    <b>Achievements:</b><br>${achievements}<hr>
+    <b>Strengths:</b><br>${strengths}<hr>
+    <b>Weaknesses:</b><br>${weaknesses}
+    `;
+
+    document.getElementById("output").innerHTML = result;
+    document.getElementById("resumeModal").style.display = "block";
+}
+
+function closeModal() {
+    document.getElementById("resumeModal").style.display = "none";
+}
+</script>
+
+</body>
+</html>
